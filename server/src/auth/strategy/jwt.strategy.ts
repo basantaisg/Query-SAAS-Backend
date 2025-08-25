@@ -5,18 +5,19 @@ import { ConfigService } from '@nestjs/config';
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
-  constructor(private readonly configService: ConfigService) {
+  constructor(configService: ConfigService) {
+    const secret = configService.get<string>('JWT_ACCESS_SECRET');
+    if (!secret) {
+      throw new Error(
+        'JWT_ACCESS_SECRET is not defined in environment (.env not loaded?)',
+      );
+    }
+
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
       ignoreExpiration: false,
-      secretOrKey: configService.get<string>('JWT_ACCESS_SECRET'), // use directly here
+      secretOrKey: secret,
     });
-
-    // ✅ optional debug
-    console.log(
-      'JWT secret loaded:',
-      this.configService.get<string>('JWT_ACCESS_SECRET'),
-    );
   }
 
   async validate(payload: any) {
