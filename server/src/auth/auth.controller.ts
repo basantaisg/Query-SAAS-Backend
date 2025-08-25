@@ -28,4 +28,13 @@ export class AuthController {
   ) {
     return this.authService.refreshAccessToken(req.user, res);
   }
+
+  @Post('logout')
+  logout(@Res({ passthrough: true }) res: Response) {
+    res.clearCookie('refresh_token', {
+      httpOnly: true,
+      secure: true,
+      sameSite: 'strict',
+    });
+  }
 }
