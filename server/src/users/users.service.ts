@@ -21,6 +21,10 @@ export class UsersService {
     return user;
   }
 
+  async findAllUsers(): Promise<User[]> {
+    return await this.prismaService.user.findMany();
+  }
+
   async findByEmail(email: string): Promise<User | null> {
     return await this.prismaService.user.findUnique({ where: { email } });
   }
