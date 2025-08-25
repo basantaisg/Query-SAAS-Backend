@@ -1,6 +1,7 @@
-import { Body, Controller, Post, Req, Res } from '@nestjs/common';
+import { Body, Controller, Post, Req, Res, UseGuards } from '@nestjs/common';
 import { AuthService } from './auth.service';
-import type { Response } from 'express';
+import { AuthGuard } from '@nestjs/passport';
+import type { Response, Request } from 'express';
 
 @Controller('auth')
 export class AuthController {
@@ -12,12 +13,19 @@ export class AuthController {
   }
 
   @Post('login')
-  async login(@Body() body: { email: string; password: string }, res: any) {
+  async login(
+    @Body() body: { email: string; password: string },
+    @Res({ passthrough: true }) res: Response, // ✅ Added @Res decorator
+  ) {
     return this.authService.login(body.email, body.password, res);
   }
 
+  @UseGuards(AuthGuard('jwt-refresh')) // ✅ Add guard to protect refresh endpoint
   @Post('refresh')
-  refresh(@Req() req, @Res({ passthrough: true }) res: Response) {
+  refresh(
+    @Req() req: Request & { user: any }, // ✅ Better typing
+    @Res({ passthrough: true }) res: Response,
+  ) {
     return this.authService.refreshAccessToken(req.user, res);
   }
 }
