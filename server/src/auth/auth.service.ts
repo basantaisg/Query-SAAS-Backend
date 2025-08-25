@@ -46,4 +46,14 @@ export class AuthService {
 
     return { accessToken };
   }
+
+  async refreshAccessToken(user: any, res: any): Promise<{}> {
+    const payload = { sub: user.id, role: user.role };
+
+    const accessToken = this.jwtService.sign(payload, {
+      secret: process.env.JWT_ACCESS_SECRET,
+      expiresIn: '15m',
+    });
+    return { accessToken };
+  }
 }
