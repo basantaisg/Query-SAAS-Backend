@@ -21,4 +21,16 @@ model User {
   role String @default("free_user")
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+  files File[]
+}
+
+model File {
+  id String @id @default(uuid())
+  filename String
+  mimetype String
+  path String
+  size Int
+  userId String
+  user User @relation(fields: [userId], references: [id])
+  createdAt DateTime @default(now())
 }
