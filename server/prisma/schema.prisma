@@ -22,6 +22,7 @@ model User {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   files File[]
+  documents Document[]
 }
 
 model File {
@@ -32,5 +33,29 @@ model File {
   size Int
   userId String
   user User @relation(fields: [userId], references: [id])
+  createdAt DateTime @default(now())
+
+  documents Document[]
+
+}
+
+model Document {
+  id String @id @default(uuid())
+  fileId String
+  file File @relation(fields: [fileId], references: [id])
+  userId String
+  user User @relation(fields: [userId], references: [id])
+  text String
+  status String @default("processed") // e.g., "processed", "pending"  "failed"
+  createdAt DateTime @default(now())
+  chunks DocumentChunk[]
+}
+
+model DocumentChunk{
+  id String @id @default(uuid())
+  documentId String
+  document Document @relation(fields: [documentId], references: [id])
+  chunkIndex Int
+  chunkText String
   createdAt DateTime @default(now())
 }
