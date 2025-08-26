@@ -5,7 +5,7 @@ import * as path from 'path';
 import pdfParse from 'pdf-parse';
 import { Document, File, DocumentChunk } from '../../generated/prisma/client';
 import * as mammoth from 'mammoth';
-
+import { v4 as uuidv4 } from 'uuid';
 @Injectable()
 export class DocumentsService {
   constructor(private prisma: PrismaService) {}

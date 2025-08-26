@@ -8,7 +8,7 @@ export class DocumentsController {
 
   @UseGuards(JwtAuthGuard)
   @Post('process/:fileId')
-  async processFile(@Param('fileId') fileId: string, @Req() req) {
+  async processFile(@Param('fileId') fileId: string, @Req() req: any) {
     const userId = req.user.userId;
     return this.documentsService.processFile(fileId, userId);
   }
